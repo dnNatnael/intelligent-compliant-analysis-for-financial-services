@@ -1,2 +1,13 @@
 /data/
 /.venv/
+/models/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.streamlit/secrets.toml
+
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.streamlit/secrets.toml

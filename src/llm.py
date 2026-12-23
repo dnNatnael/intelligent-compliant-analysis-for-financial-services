@@ -6,10 +6,13 @@ from __future__ import annotations
 from typing import List, Optional
 
 try:
-    # Newer LangChain versions
-    from langchain.schema import Document
-except Exception:  # pragma: no cover - fallback for older versions
-    from langchain.docstore.document import Document
+    # LangChain >= 0.1 / 1.x
+    from langchain_core.documents import Document
+except ImportError:
+    try:
+        from langchain.schema import Document
+    except ImportError:  # pragma: no cover - fallback for older versions
+        from langchain.docstore.document import Document
 
 from transformers import pipeline
 

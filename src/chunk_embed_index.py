@@ -30,7 +30,10 @@ import json
 from datetime import datetime
 
 # LangChain imports
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+try:
+    from langchain_text_splitters import RecursiveCharacterTextSplitter
+except ImportError:
+    from langchain.text_splitter import RecursiveCharacterTextSplitter
 try:
     # Try newer LangChain structure
     from langchain_community.vectorstores import FAISS

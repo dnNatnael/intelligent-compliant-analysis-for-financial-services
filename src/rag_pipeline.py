@@ -19,9 +19,12 @@ except ImportError:  # pragma: no cover - fallback for older versions
     from langchain.embeddings import HuggingFaceEmbeddings
 
 try:
-    from langchain.schema import Document
-except Exception:  # pragma: no cover
-    from langchain.docstore.document import Document
+    from langchain_core.documents import Document
+except ImportError:
+    try:
+        from langchain.schema import Document
+    except ImportError:  # pragma: no cover
+        from langchain.docstore.document import Document
 
 from src import config
 from src.config import (
@@ -94,6 +97,8 @@ class RAGPipeline:
 
     def retrieve(self, question: str) -> List[Document]:
         """Return top-k relevant chunks for the question."""
+        if hasattr(self.retriever, "invoke"):
+            return self.retriever.invoke(question)
         return self.retriever.get_relevant_documents(question)
 
     def generate(self, question: str, context: str, **gen_kwargs) -> str:

@@ -19,8 +19,9 @@ faiss-cpu>=1.7.4
 transformers>=4.30.0
 torch>=2.0.0
 
-# Gradio (for UI)
+# Web UI
 gradio>=4.0.0
+streamlit>=1.30.0
 
 # Word document processing
 python-docx>=1.0.0
